@@ -16,9 +16,14 @@
 <body>
 
 <%
-UserBean ub = (UserBean)application.getAttribute("ubean");
+UserBean ub = (UserBean)session.getAttribute("ubean");
 
-String fname = (String)request.getAttribute("fname");
+if (ub == null) {
+    response.sendRedirect("login.html");
+    return;
+}
+
+String fname = ub.getFname();
 %>
 
 <div class="profile-container">
