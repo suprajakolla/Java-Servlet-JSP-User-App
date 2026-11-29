@@ -153,7 +153,12 @@
 <body>
 
 <%
-    UserBean ub = (UserBean)application.getAttribute("ubean");
+    UserBean ub = (UserBean)session.getAttribute("ubean");
+
+    if (ub == null) {
+        response.sendRedirect("login.html");
+        return;
+    }
 %>
 
 <div class="navbar">
