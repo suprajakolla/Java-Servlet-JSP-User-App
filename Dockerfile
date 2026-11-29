@@ -3,11 +3,16 @@ FROM tomcat:10.1-jdk17-temurin
 
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-RUN mkdir -p /usr/local/tomcat/webapps/ROOT/WEB-INF/classes
+WORKDIR /app
+
+COPY src/main/java/ /app/src/
 
 COPY src/main/webapp/ /usr/local/tomcat/webapps/ROOT/
 
-COPY build/classes/ /usr/local/tomcat/webapps/ROOT/WEB-INF/classes/
+RUN mkdir -p /usr/local/tomcat/webapps/ROOT/WEB-INF/classes \
+    && find /app/src -name "*.java" > /tmp/sources.txt \
+    && javac -cp "/usr/local/tomcat/lib/servlet-api.jar:/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/*" \
+       -d /usr/local/tomcat/webapps/ROOT/WEB-INF/classes @/tmp/sources.txt
 
 EXPOSE 8080
 
