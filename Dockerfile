@@ -9,6 +9,8 @@ COPY src/main/java/ /app/src/
 
 COPY src/main/webapp/ /usr/local/tomcat/webapps/ROOT/
 
+RUN test -f /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/postgresql-42.7.15.jar
+
 RUN mkdir -p /usr/local/tomcat/webapps/ROOT/WEB-INF/classes \
     && find /app/src -name "*.java" > /tmp/sources.txt \
     && javac -cp "/usr/local/tomcat/lib/servlet-api.jar:/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/*" \
