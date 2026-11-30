@@ -11,7 +11,7 @@ public class DBConnection {
 
     static {
         try {
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("org.postgresql.Driver");
 
             String dburl = System.getenv("DB_URL");
             String uname = System.getenv("DB_USERNAME");
